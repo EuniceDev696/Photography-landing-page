@@ -1,0 +1,96 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0b0b0b;
+  --ink-2: #101010;
+  --ink-3: #141414;
+  --ivory: #f6f1e7;
+  --champagne: #d8c3a5;
+  --gold: #c8a97e;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-[#0B0B0B] text-[#F6F1E7] antialiased;
+    font-family: 'Manrope', 'Segoe UI', sans-serif;
+  }
+
+  ::selection {
+    background: rgba(216, 195, 165, 0.32);
+    color: #f6f1e7;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C3A5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0B];
+  }
+}
+
+@layer components {
+  .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-space {
+    @apply py-24 sm:py-32 lg:py-36;
+  }
+
+  .section-label {
+    @apply text-[11px] tracking-[0.24em] uppercase text-[#D8C3A5]/90;
+  }
+
+  .section-title {
+    @apply font-serif-display text-4xl leading-[0.95] text-[#F6F1E7] sm:text-5xl lg:text-6xl;
+  }
+
+  .section-copy {
+    @apply mt-6 max-w-[68ch] text-sm leading-relaxed text-[#F6F1E7]/70 sm:text-base;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full border border-[#D8C3A5] bg-[#D8C3A5] px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B0B0B] transition duration-300 hover:-translate-y-0.5 hover:bg-[#E1D0B8] hover:shadow-[0_12px_34px_rgba(216,195,165,0.22)];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-[#F6F1E7]/30 bg-transparent px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F6F1E7] transition duration-300 hover:-translate-y-0.5 hover:border-[#D8C3A5] hover:text-[#D8C3A5];
+  }
+
+  .card-panel {
+    @apply rounded-[30px] border border-white/10 bg-white/[0.03] backdrop-blur;
+  }
+
+  .grain-overlay {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 0.6px, transparent 0.6px);
+    background-size: 3px 3px;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
